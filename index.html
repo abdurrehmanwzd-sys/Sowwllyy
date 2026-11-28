@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#240d13">
+<title>A Little More Than Sorry — For Saanvi</title>
+<style>
+  :root{
+    --bg:#18090e; --bg2:#240d13; --panel:#32151e; --panel2:#3b1a25;
+    --wine:#873b4b; --rose:#b97883; --cream:#f3ede5; --muted:#c9b9ae;
+    --line:rgba(243,237,229,.14); --shadow:0 24px 70px rgba(0,0,0,.32);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--cream);font-family:"Trebuchet MS",Arial,sans-serif;line-height:1.7;overflow-x:hidden}
+  body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 15% 10%,rgba(135,59,75,.22),transparent 42%),radial-gradient(ellipse at 85% 80%,rgba(75,26,39,.2),transparent 45%),linear-gradient(145deg,#18090e,#240d13 55%,#17080d)}
+  h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:.02em}
+  p{color:var(--muted)}
+  button{font:inherit}
+  a{color:inherit}
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+  .progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--rose);z-index:30}
+  .topbar{position:fixed;top:0;right:0;z-index:25;padding:16px 20px;display:flex;gap:9px;align-items:center}
+  .mini-btn,.pill-btn{border:1px solid var(--line);background:rgba(36,13,19,.82);color:var(--cream);border-radius:999px;padding:9px 14px;font-size:.78rem;letter-spacing:.05em;cursor:pointer;backdrop-filter:blur(12px);transition:.25s}
+  .mini-btn:hover,.pill-btn:hover{border-color:var(--rose);background:var(--panel2)}
+  .sound-note{font-size:.7rem;color:var(--muted)}
+  .section{padding:110px 22px;max-width:1080px;margin:auto;position:relative}
+  .eyebrow{text-transform:uppercase;letter-spacing:.23em;color:var(--rose);font-size:.68rem}
+  .section-title{font-size:clamp(2.2rem,6vw,4rem);line-height:1.1;margin:12px 0 18px}
+  .intro{max-width:680px;font-size:1rem}
+  .center{text-align:center}
+  .divider{width:64px;height:1px;background:var(--rose);margin:28px auto}
+  .opening{min-height:100svh;display:grid;place-items:center;text-align:center;padding:80px 22px;position:relative;overflow:hidden}
+  .opening-inner{max-width:760px;position:relative;z-index:2;animation:rise 1.3s ease both}
+  .opening h1{font-size:clamp(2.8rem,9vw,6.6rem);line-height:.98;margin:22px 0;color:var(--cream)}
+  .opening .sub{letter-spacing:.17em;text-transform:uppercase;color:var(--rose);font-size:.72rem}
+  .opening p{max-width:520px;margin:24px auto 30px}
+  .primary{display:inline-block;border:1px solid rgba(185,120,131,.7);border-radius:999px;padding:13px 24px;background:linear-gradient(135deg,#743342,#3a1822);color:var(--cream);text-decoration:none;cursor:pointer;transition:.3s;box-shadow:0 8px 35px rgba(135,59,75,.16)}
+  .primary:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(135,59,75,.3)}
+  .petal{position:absolute;top:-30px;color:#bd7d89;opacity:.4;animation:fall linear infinite;pointer-events:none}
+  @keyframes fall{to{transform:translate3d(90px,110vh,0) rotate(520deg);opacity:0}}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .hidden-content{display:none;animation:rise .9s ease both}
+  .note-card{max-width:780px;margin:32px auto 0;padding:clamp(25px,5vw,48px);border:1px solid var(--line);background:linear-gradient(145deg,rgba(59,26,37,.72),rgba(36,13,19,.72));border-radius:22px;box-shadow:var(--shadow)}
+  .note-card p{font-size:1.05rem;line-height:2}
+  .handwritten{font-family:"Segoe Print","Bradley Hand",cursive;letter-spacing:.01em}
+  .audio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:34px}
+  .audio-card{padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(59,26,37,.8),rgba(32,12,18,.9));transition:.3s;min-width:0}
+  .audio-card.playing{border-color:var(--rose);box-shadow:0 0 32px rgba(185,120,131,.16)}
+  .audio-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .audio-card h3{font-size:1.3rem;margin:0 0 5px}
+  .audio-card p{font-size:.82rem;margin:0}
+  .track-num{font-size:.7rem;letter-spacing:.12em;color:var(--rose)}
+  .audio-controls{display:flex;align-items:center;gap:13px;margin-top:22px}
+  .play{width:44px;height:44px;border-radius:50%;border:1px solid rgba(185,120,131,.65);background:#542532;color:var(--cream);cursor:pointer;font-size:1rem;flex:none}
+  .track{height:3px;background:rgba(243,237,229,.17);border-radius:5px;flex:1;overflow:hidden}
+  .track span{display:block;width:0;height:100%;background:var(--rose)}
+  .time{font-size:.7rem;color:var(--muted);min-width:72px;text-align:right}
+  .wave{height:22px;display:flex;align-items:center;gap:3px;margin-top:14px;opacity:.55}
+  .wave i{display:block;width:3px;border-radius:4px;background:var(--rose);height:var(--h);animation:wave 1s ease-in-out infinite alternate;animation-play-state:paused}
+  .playing .wave i{animation-play-state:running}
+  .wave i:nth-child(2n){animation-delay:.2s}.wave i:nth-child(3n){animation-delay:.4s}.wave i:nth-child(4n){animation-delay:.1s}
+  @keyframes wave{to{transform:scaleY(.35);opacity:.55}}
+  .played-msg{display:none;color:var(--rose);font-size:.78rem;margin-top:12px}
+  .audio-card.done .played-msg{display:block}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+  .memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+  .memory,.promise,.envelope{border:1px solid var(--line);border-radius:17px;background:rgba(59,26,37,.58);padding:22px;text-align:left;color:var(--cream);cursor:pointer;transition:.3s;min-height:130px}
+  .memory:hover,.promise:hover,.envelope:hover{transform:translateY(-4px);border-color:var(--rose);background:rgba(75,31,44,.8)}
+  .memory strong,.promise strong{display:block;font-family:Georgia,serif;font-size:1.15rem;font-weight:400;margin-bottom:7px}
+  .reveal{display:none;color:var(--muted);font-size:.88rem;margin-top:12px;line-height:1.7}
+  .open .reveal{display:block;animation:rise .35s ease}
+  .promise-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}
+  .softness{max-width:720px;margin:25px auto 0;padding:clamp(28px,6vw,54px);text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:radial-gradient(ellipse,rgba(135,59,75,.13),transparent 70%)}
+  .softness p{font-size:clamp(1.15rem,3vw,1.65rem);line-height:2;color:var(--cream)}
+  .kiss-wrap{max-width:760px;margin:36px auto 0;text-align:center}
+  .photo-frame{position:relative;display:inline-block;width:min(78vw,390px);padding:10px;border:1px solid rgba(185,120,131,.65);border-radius:20px;background:linear-gradient(145deg,#5b2937,#260e15);box-shadow:0 24px 75px rgba(0,0,0,.45);cursor:pointer;touch-action:manipulation;overflow:hidden}
+  .photo-frame img{display:block;width:100%;max-height:500px;object-fit:cover;border-radius:13px;min-height:260px;background:#32151e}
+  .kiss-caption{font-family:Georgia,serif;font-size:clamp(1.4rem,4vw,2rem);line-height:1.55;margin:24px auto 8px;color:var(--cream)}
+  .kiss-hint{font-size:.75rem;letter-spacing:.08em;color:var(--rose);text-transform:uppercase}
+  .kiss-burst{position:absolute;z-index:5;pointer-events:none;font-size:clamp(19px,4vw,30px);animation:burst 1.15s ease-out forwards;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+  @keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.3) rotate(-15deg)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.35) rotate(var(--r))}}
+  .timeline{max-width:700px;margin:35px auto 0;border-left:1px solid rgba(185,120,131,.55);padding-left:28px}
+  .time-item{position:relative;padding:0 0 28px}
+  .time-item:before{content:"";position:absolute;left:-34px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--rose);box-shadow:0 0 15px rgba(185,120,131,.6)}
+  .time-item h3{margin:0;font-size:1.3rem}.time-item p{margin:5px 0}
+  .envelope-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+  .envelope{text-align:center;min-height:155px}
+  .envelope .icon{display:block;font-size:2rem;margin-bottom:10px;color:var(--rose)}
+  .garden{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(36,13,19,.1),rgba(59,26,37,.48));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .flower-grid{display:flex;justify-content:center;gap:clamp(15px,5vw,55px);flex-wrap:wrap;margin:42px auto 0}
+  .flower{border:0;background:none;color:var(--cream);cursor:pointer;font-size:3.4rem;transition:.3s;filter:drop-shadow(0 8px 15px rgba(135,59,75,.3))}
+  .flower:hover{transform:translateY(-8px) scale(1.12)}
+  .flower-message{min-height:38px;color:var(--muted);margin-top:22px}
+  .last-section{min-height:90svh;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at center,rgba(91,35,51,.32),transparent 65%),#12070b;max-width:none;padding:120px 22px}
+  .last-inner{max-width:650px}
+  .last-inner h2{font-size:clamp(2.6rem,8vw,5rem);margin:10px 0 24px}
+  .last-inner .audio-card{margin-top:35px;text-align:left}
+  .final-message{display:none;margin:34px auto 0;font-family:Georgia,serif;font-size:1.35rem;line-height:1.9;color:var(--cream);animation:rise 1s ease}
+  .final-message.show{display:block}
+  .footer{text-align:center;padding:55px 20px;color:var(--muted);font-size:.78rem}
+  .modal{position:fixed;inset:0;z-index:50;background:rgba(12,4,7,.86);display:none;place-items:center;padding:20px;backdrop-filter:blur(8px)}
+  .modal.show{display:grid}
+  .modal-box{max-width:520px;width:100%;padding:32px;border:1px solid var(--line);border-radius:20px;background:#2b1019;text-align:center;box-shadow:var(--shadow)}
+  .modal-box p{line-height:1.9}
+  .close{margin-top:15px}
+  @media(max-width:700px){
+    .section{padding:82px 19px}.audio-grid{grid-template-columns:1fr}.memory-grid{grid-template-columns:1fr 1fr}.two-col{grid-template-columns:1fr}.envelope-grid{grid-template-columns:1fr}.promise-grid{grid-template-columns:1fr}.topbar{padding:10px}.sound-note{display:none}
+    .opening h1{font-size:clamp(2.6rem,13vw,4.6rem)}
+  }
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="grain"></div><div class="progress" id="progress"></div>
+<div class="topbar">
+  <span class="sound-note" id="musicStatus">Music off</span>
+  <button class="mini-btn" id="musicToggle" type="button">♫ Play music</button>
+</div>
+
+<audio id="bgMusic" src="song.mp3" loop preload="none"></audio>
+
+<header class="opening" id="home">
+  <div class="opening-inner">
+    <div class="eyebrow">A little something, made with care</div>
+    <h1>A LITTLE MORE<br>THAN SORRY</h1>
+    <div class="sub">For Saanvi ♡</div>
+    <div class="divider"></div>
+    <p>There's a few things I've been wanting to tell you properly. So, I made this little something.</p>
+    <button class="primary" id="openSite" type="button">Open this ♡</button>
+  </div>
+</header>
+
+<main id="mainContent" class="hidden-content">
+  <section class="section center" id="intro">
+    <div class="eyebrow">01 — Before anything else</div>
+    <h2 class="section-title">Uhm... where do I start?</h2>
+    <div class="note-card handwritten">
+      <p>Uhm... I actually don't know where to start, honestly. I've been thinking about everything, and I didn't want to just send you another random paragraph. There are a few things I wanted you to hear properly, without rushing through them.</p>
+      <a class="primary" href="#voiceGallery">Listen to me...</a>
+    </div>
+  </section>
+
+  <section class="section" id="voiceGallery">
+    <div class="center">
+      <div class="eyebrow">02 — A little voice note universe</div>
+      <h2 class="section-title">Hear me out.</h2>
+      <p class="intro" style="margin:0 auto">Six recordings for now. Listen whenever you feel like it — there's no rush.</p>
+    </div>
+    <div class="audio-grid" id="firstSix">
+      <article class="audio-card" data-audio="me.mp3">
+        <div class="audio-head"><div><span class="track-num">VOICE NOTE 01</span><h3>Before anything else</h3><p>A little place to begin.</p></div></div>
+        <div class="audio-controls"><button class="play" aria-label="Play voice note">▶</button><div class="track"><span></span></div><span class="time">0:00 / 0:00</span></div>
+        <div class="wave"><i style="--h:7px"></i><i style="--h:15px"></i><i style="--h:10px"></i><i style="--h:20px"></i><i style="--h:12px"></i><i style="--h:18px"></i><i style="--h:8px"></i><i style="--h:16px"></i><i style="--h:11px"></i><i style="--h:20px"></i><i style="--h:8px"></i><i style="--h:15px"></i></div><div class="played-msg">Finished listening ♡</div>
+      </article>
+      <article class="audio-card" data-audio="me (1).mp3">
+        <div class="audio-head"><div><span class="track-num">VOICE NOTE 02</span><h3>What I actually meant</h3><p>What was going on in my head.</p></div></div>
+        <div class="audio-controls"><button class="play" aria-label="Play voice note">▶</button><div class="track"><span></span></div><span class="time">0:00 / 0:00</span></div>
+        <div class="wave"><i style="--h:7px"></i><i style="--h:15px"></i><i style="--h:10px"></i><i style="--h:20px"></i><i style="--h:12px"></i><i style="--h:18px"></i><i style="--h:8px"></i><i style="--h:16px"></i><i style="--h:11px"></i><i style="--h:20px"></i><i style="--h:8px"></i><i style="--h:15px"></i></div><div class="played-msg">Finished listening ♡</div>
+      </article>
+      <article class="audio-card" data-audio="me (2).mp3">
+        <div class="audio-head"><div><span class="track-num">VOICE NOTE 03</span><h3>About last night</h3><p>The part I wanted to explain.</p></div></div>
+        <div class="audio-controls"><button class="play" aria-label="Play voice note">▶</button><div class="track"><span></span></div><span class="time">0:00 / 0:00</span></div>
+        <div class="wave"><i style="--h:7px"></i><i style="--h:15px"></i><i style="--h:10px"></i><i style="--h:20px"></i><i style="--h:12px"></i><i style="--h:18px"></i><i style="--h:8px"></i><i style="--h:16px"></i><i style="--h:11px"></i><i style="--h:20px"></i><i style="--h:8px"></i><i style="--h:15px"></i></div><div class="played-msg">Finished listening ♡</div>
+      </article>
+      <article class="audio-card" data-audio="me (3).mp3">
+        <div class="audio-head"><div><span class="track-num">VOICE NOTE 04</span><h3>What I understand now</h3><p>What I've been thinking about.</p></div></div>
+        <div class="audio-controls"><button class="play" aria-label="Play voice note">▶</button><div class="track"><span></span></div><span class="time">0:00 / 0:00</span></div>
+        <div class="wave"><i style="--h:7px"></i><i style="--h:15px"></i><i style="--h:10px"></i><i style="--h:20px"></i><i style="--h:12px"></i><i style="--h:18px"></i><i style="--h:8px"></i><i style="--h:16px"></i><i style="--h:11px"></i><i style="--h:20px"></i><i style="--h:8px"></i><i style="--h:15px"></i></div><div class="played-msg">Finished listening ♡</div>
+      </article>
+      <article class="audio-card" data-audio="me (4).mp3">
+        <div class="audio-head"><div><span class="track-num">VOICE NOTE 05</span><h3>Things I don't say enough</h3><p>The little things that matter.</p></div></div>
+        <div class="audio-controls"><button class="play" aria-label="Play voice note">▶</button><div class="track"><span></span></div><span class="time">0:00 / 0:00</span></div>
+        <div class="wave"><i style="--h:7px"></i><i style="--h:15px"></i><i style="--h:10px"></i><i style="--h:20px"></i><i style="--h:12px"></i><i style="--h:18px"></i><i style="--h:8px"></i><i style="--h:16px"></i><i style="--h:11px"></i><i style="--h:20px"></i><i style="--h:8px"></i><i style="--h:15px"></i></div><div class="played-msg">Finished listening ♡</div>
+      </article>
+      <article class="audio-card" data-audio="me (5).mp3">
+        <div class="audio-head"><div><span class="track-num">VOICE NOTE 06</span><h3>A little reassurance</h3><p>Something I want you to know.</p></div></div>
+        <div class="audio-controls"><button class="play" aria-label="Play voice note">▶</button><div class="track"><span></span></div><span class="time">0:00 / 0:00</span></div>
+        <div class="wave"><i style="--h:7px"></i><i style="--h:15px"></i><i style="--h:10px"></i><i style="--h:20px"></i><i style="--h:12px"></i><i style="--h:18px"></i><i style="--h:8px"></i><i style="--h:16px"></i><i style="--h:11px"></i><i style="--h:20px"></i><i style="--h:8px"></i><i style="--h:15px"></i></div><div class="played-msg">Finished listening ♡</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section center" id="explain">
+    <div class="eyebrow">03 — A little more context</div>
+    <h2 class="section-title">If I could explain it properly...</h2>
+    <div class="note-card handwritten">
+      <p>Yaar, sometimes I genuinely don't realise how something sounds from your side. Mere liye woh bas ek random baat ho sakti hai, but that doesn't mean it can't hurt you. And I don't want you to feel like you have to keep explaining the same things to me. I know saying sorry doesn't automatically fix everything. I just want to understand better, and be more careful with the way I speak.</p>
+      <p style="font-family:Georgia,serif;font-style:italic">This is a starting point — I'll add my own words here.</p>
+    </div>
+  </section>
+
+  <section class="section" id="her">
+    <div class="center">
+      <div class="eyebrow">04 — Beyond this little misunderstanding</div>
+      <h2 class="section-title">It's you, too.</h2>
+      <p class="intro" style="margin:0 auto">A few little things about you that I never want this one moment to overshadow.</p>
+    </div>
+    <div class="memory-grid">
+      <button class="memory"><strong>Your random stories</strong><span class="reveal">I like hearing about the little random things that happen in your day. Even the most ordinary stories feel worth listening to.</span></button>
+      <button class="memory"><strong>Your voice notes</strong><span class="reveal">I genuinely like hearing your voice. Even a small voice note can make an ordinary day feel a little less ordinary.</span></button>
+      <button class="memory"><strong>Sleepy conversations</strong><span class="reveal">Those conversations when you're half sleepy and still telling me things. They're small moments, but I remember them.</span></button>
+      <button class="memory"><strong>Your little habits</strong><span class="reveal">The small things you do without even thinking about them. I notice more than I probably say.</span></button>
+      <button class="memory"><strong>When you share your day</strong><span class="reveal">I like being included in the little details. You don't have to make every story interesting for me.</span></button>
+      <button class="memory"><strong>Our ordinary talks</strong><span class="reveal">Not every conversation needs to be special. I value the normal ones, too.</span></button>
+    </div>
+  </section>
+
+  <section class="section center" id="effort">
+    <div class="eyebrow">05 — Things I'm working on</div>
+    <h2 class="section-title">The little things that matter.</h2>
+    <p class="intro" style="margin:0 auto">Not huge promises. Just things I can actually put effort into.</p>
+    <div class="promise-grid">
+      <button class="promise"><strong>♡ Listen before reacting</strong><span class="reveal">Give myself a moment to understand what you're saying instead of jumping straight to a reaction.</span></button>
+      <button class="promise"><strong>♡ Think about my words</strong><span class="reveal">Be more thoughtful about how something might sound from your side, not just what I intended.</span></button>
+      <button class="promise"><strong>♡ Understand your perspective</strong><span class="reveal">Try to see where you're coming from instead of assuming I already understand.</span></button>
+      <button class="promise"><strong>♡ Make the effort count</strong><span class="reveal">Not treat an apology like it's the whole solution. Let my actions show that I mean it.</span></button>
+    </div>
+  </section>
+
+  <section class="section center" id="softness">
+    <div class="eyebrow">06 — A little softness</div>
+    <h2 class="section-title">Okay, one thing...</h2>
+    <div class="softness handwritten">
+      <p>But main toh aapka pyaara bachha hoon na...<br>
+      Aur aap bhi mere pyaaaree mamma ho na.<br>
+      Is liye...<br>
+      Please bhul jao aur maaf kar do, please.</p>
+      <p style="font-family:Georgia,serif;font-size:1.15rem">Uhm... I love you. Bohot zyada. ♡</p>
+    </div>
+  </section>
+
+  <section class="section center" id="kisses">
+    <div class="eyebrow">07 — A tiny interruption</div>
+    <h2 class="section-title">A little kiss attack.</h2>
+    <div class="kiss-wrap">
+      <button class="photo-frame" id="kissPhoto" type="button" aria-label="Tap the photo for a kiss burst">
+        <img src="saanvi.jpg" alt="Saanvi" onerror="this.style.display='none';document.getElementById('photoFallback').style.display='grid'">
+        <span id="photoFallback" style="display:none;min-height:300px;place-items:center;color:#c9b9ae;font-family:Georgia,serif">Add saanvi.jpg here ♡</span>
+      </button>
+      <div class="kiss-caption">Aab gussa thook bhi do na please...<br>Kissi Do.. Apne Aap Ko :)~</div>
+      <div class="kiss-hint">Click the photo anywhere to send kisses</div>
+    </div>
+  </section>
+
+  <section class="section center" id="letters">
+    <div class="eyebrow">08 — Little letters</div>
+    <h2 class="section-title">Open whenever you want.</h2>
+    <p class="intro" style="margin:0 auto">Three little notes. Open them in any order.</p>
+    <div class="envelope-grid">
+      <button class="envelope" data-title="A little thing" data-message="I appreciate the small ways you let me into your day. You don't have to do anything extraordinary for me to value having you around."> <span class="icon">✉</span> A little thing <span class="reveal">Tap to open</span></button>
+      <button class="envelope" data-title="Whenever you need" data-message="You don't have to be in a particular mood or have the perfect words. You can just be yourself. I want our conversations to feel comfortable, not like another thing you have to get right."><span class="icon">✉</span> Whenever you need <span class="reveal">Tap to open</span></button>
+      <button class="envelope" data-title="Just because" data-message="I love the ordinary parts of us, too. The random stories, the silly moments, the quiet conversations. Those matter to me."><span class="icon">✉</span> Just because <span class="reveal">Tap to open</span></button>
+    </div>
+  </section>
+
+  <section class="section" id="timeline">
+    <div class="center">
+      <div class="eyebrow">09 — A little memory</div>
+      <h2 class="section-title">8 December 2025.</h2>
+      <p class="intro" style="margin:0 auto">A small date that became part of our story.</p>
+    </div>
+    <div class="timeline">
+      <div class="time-item"><h3>8 December 2025</h3><p>The day we first started talking. A random beginning that I didn't know would become this meaningful.</p></div>
+      <div class="time-item"><h3>The conversations</h3><p>All the little talks, voice notes and random stories that followed.</p></div>
+      <div class="time-item"><h3>More memories</h3><p>I'll add our actual moments here — the ones that mean something to both of us.</p></div>
+    </div>
+  </section>
+
+  <section class="garden">
+    <div class="section center" id="garden">
+      <div class="eyebrow">10 — Just for you</div>
+      <h2 class="section-title">A little lily garden.</h2>
+      <p class="intro" style="margin:0 auto">Some things deserve patience, care and understanding.</p>
+      <div class="flower-grid">
+        <button class="flower" data-message="A little reminder that you are appreciated.">✿</button>
+        <button class="flower" data-message="You don't have to rush through anything. Take your time.">❀</button>
+        <button class="flower" data-message="The small, ordinary moments matter to me.">✿</button>
+        <button class="flower" data-message="I hope this little corner makes you smile.">❀</button>
+        <button class="flower" data-message="With care, always. ♡">✿</button>
+      </div>
+      <div class="flower-message" id="flowerMessage">Tap a flower to reveal a little note.</div>
+    </div>
+  </section>
+
+  <section class="last-section" id="last">
+    <div class="last-inner">
+      <div class="eyebrow">11 — The last thing</div>
+      <h2 class="serif">Before you go...</h2>
+      <p>One last voice note. Whenever you're ready.</p>
+      <article class="audio-card" id="finalAudioCard" data-audio="me (6).mp3">
+        <div class="audio-head"><div><span class="track-num">VOICE NOTE 07</span><h3>One last thing</h3><p>Just listen when you feel like it.</p></div></div>
+        <div class="audio-controls"><button class="play" aria-label="Play final voice note">▶</button><div class="track"><span></span></div><span class="time">0:00 / 0:00</span></div>
+        <div class="wave"><i style="--h:7px"></i><i style="--h:15px"></i><i style="--h:10px"></i><i style="--h:20px"></i><i style="--h:12px"></i><i style="--h:18px"></i><i style="--h:8px"></i><i style="--h:16px"></i><i style="--h:11px"></i><i style="--h:20px"></i><i style="--h:8px"></i><i style="--h:15px"></i></div><div class="played-msg">Finished listening ♡</div>
+      </article>
+      <div class="final-message" id="finalMessage">I love you, Saanvi.<br>And I'm genuinely sorry.<br>Take your time. ♡</div>
+    </div>
+  </section>
+
+  <footer class="footer">Made with care, by Abdurrehman. ♡<br><span style="opacity:.65">You don't have to reply to this. Take your time.</span></footer>
+</main>
+
+<div class="modal" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <div class="eyebrow">A little note</div>
+    <h2 class="section-title" id="modalTitle" style="font-size:2rem"></h2>
+    <p id="modalText"></p>
+    <button class="pill-btn close" id="closeModal" type="button">Close ♡</button>
+  </div>
+</div>
+
+<script>
+  // Opening: reveal the rest of the page.
+  const openButton = document.getElementById('openSite');
+  const mainContent = document.getElementById('mainContent');
+  openButton.addEventListener('click', () => {
+    mainContent.style.display = 'block';
+    mainContent.classList.remove('hidden-content');
+    document.getElementById('intro').scrollIntoView({behavior:'smooth'});
+    openButton.textContent = 'Opened ♡';
+    openButton.disabled = true;
+  });
+
+  // Falling petals in the opening.
+  for(let i=0;i<18;i++){
+    const petal=document.createElement('span');
+    petal.className='petal';
+    petal.textContent=['✿','❀','·'][Math.floor(Math.random()*3)];
+    petal.style.left=Math.random()*100+'%';
+    petal.style.animationDuration=(9+Math.random()*12)+'s';
+    petal.style.animationDelay=(-Math.random()*18)+'s';
+    petal.style.fontSize=(10+Math.random()*16)+'px';
+    document.querySelector('.opening').appendChild(petal);
+  }
+
+  // Scroll progress.
+  window.addEventListener('scroll',()=>{
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    document.getElementById('progress').style.width=(max>0?window.scrollY/max*100:0)+'%';
+  });
+
+  // Optional background music. It pauses for voice notes and resumes only if it was playing.
+  const bgMusic=document.getElementById('bgMusic');
+  const musicToggle=document.getElementById('musicToggle');
+  const musicStatus=document.getElementById('musicStatus');
+  let musicWanted=false;
+  musicToggle.addEventListener('click',async()=>{
+    if(bgMusic.paused){
+      musicWanted=true;
+      try{await bgMusic.play();musicToggle.textContent='♫ Pause music';musicStatus.textContent='Music on'}
+      catch(e){musicStatus.textContent='Add song.mp3 to the repository'}
+    }else{
+      musicWanted=false;bgMusic.pause();musicToggle.textContent='♫ Play music';musicStatus.textContent='Music off';
+    }
+  });
+
+  // Voice-note players: one audio at a time, custom progress and duration.
+  let currentAudio=null, currentCard=null;
+  function formatTime(s){
+    if(!Number.isFinite(s))return '0:00';
+    const m=Math.floor(s/60), sec=Math.floor(s%60);
+    return m+':'+String(sec).padStart(2,'0');
+  }
+  document.querySelectorAll('.audio-card').forEach(card=>{
+    const audio=new Audio();
+    audio.preload='metadata';
+    audio.src=card.dataset.audio;
+    const play=card.querySelector('.play');
+    const fill=card.querySelector('.track span');
+    const time=card.querySelector('.time');
+    audio.addEventListener('loadedmetadata',()=>{time.textContent='0:00 / '+formatTime(audio.duration)});
+    audio.addEventListener('timeupdate',()=>{
+      const pct=audio.duration?(audio.currentTime/audio.duration)*100:0;
+      fill.style.width=pct+'%';
+      time.textContent=formatTime(audio.currentTime)+' / '+formatTime(audio.duration);
+    });
+    audio.addEventListener('ended',()=>{
+      card.classList.remove('playing');card.classList.add('done');play.textContent='▶';
+      if(currentAudio===audio){currentAudio=null;currentCard=null;}
+      if(musicWanted)bgMusic.play().catch(()=>{});
+      if(card.id==='finalAudioCard')document.getElementById('finalMessage').classList.add('show');
+    });
+    audio.addEventListener('error',()=>{time.textContent='Audio file not found';});
+    play.addEventListener('click',async()=>{
+      if(currentAudio===audio && !audio.paused){
+        audio.pause();card.classList.remove('playing');play.textContent='▶';
+        currentAudio=null;currentCard=null;
+        return;
+      }
+      if(currentAudio){currentAudio.pause();currentCard.classList.remove('playing');currentCard.querySelector('.play').textContent='▶';}
+      bgMusic.pause();
+      try{
+        await audio.play();currentAudio=audio;currentCard=card;
+        card.classList.add('playing');play.textContent='Ⅱ';
+      }catch(e){time.textContent='Check the audio filename';}
+    });
+    audio.addEventListener('pause',()=>{if(currentAudio===audio){card.classList.remove('playing');play.textContent='▶';}});
+  });
+
+  // Expandable memory and promise cards.
+  document.querySelectorAll('.memory,.promise').forEach(card=>{
+    card.addEventListener('click',()=>card.classList.toggle('open'));
+  });
+
+  // Kiss burst: taps/clicks anywhere on the photo create a playful burst.
+  const kissPhoto=document.getElementById('kissPhoto');
+  const kissBits=['💋','💗','♡','✨','💕','💞','💖'];
+  kissPhoto.addEventListener('pointerdown',(event)=>{
+    const rect=kissPhoto.getBoundingClientRect();
+    const x=event.clientX-rect.left, y=event.clientY-rect.top;
+    for(let i=0;i<13;i++){
+      const bit=document.createElement('span');
+      bit.className='kiss-burst';
+      bit.textContent=kissBits[Math.floor(Math.random()*kissBits.length)];
+      bit.style.left=x+'px';bit.style.top=y+'px';
+      bit.style.setProperty('--x',(Math.random()*190-95)+'px');
+      bit.style.setProperty('--y',(Math.random()*-180-20)+'px');
+      bit.style.setProperty('--r',(Math.random()*90-45)+'deg');
+      kissPhoto.appendChild(bit);
+      setTimeout(()=>bit.remove(),1200);
+    }
+  });
+
+  // Letter modal.
+  const modal=document.getElementById('letterModal');
+  document.querySelectorAll('.envelope').forEach(envelope=>{
+    envelope.addEventListener('click',()=>{
+      document.getElementById('modalTitle').textContent=envelope.dataset.title;
+      document.getElementById('modalText').textContent=envelope.dataset.message;
+      modal.classList.add('show');
+    });
+  });
+  document.getElementById('closeModal').addEventListener('click',()=>modal.classList.remove('show'));
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('show')});
+
+  // Lily messages.
+  document.querySelectorAll('.flower').forEach(flower=>{
+    flower.addEventListener('click',()=>{
+      document.getElementById('flowerMessage').textContent=flower.dataset.message;
+    });
+  });
+</script>
+</body>
+</html>
